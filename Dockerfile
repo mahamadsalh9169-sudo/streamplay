@@ -44,9 +44,8 @@ COPY --from=server /app/dist ./dist
 COPY --from=client /app/client/dist ./client/dist
 
 # Healthcheck hits / (static, never behind STREAMPLAY_PASSWORD; /api/health would 401).
-# Sync/provider-stats/server-config live on the volume; it must be writable by `node`.
+# Sync/provider-stats/server-config are written to /app/data; mount a Railway Volume there to persist them.
 RUN mkdir -p /app/data && chown node:node /app/data
-VOLUME ["/app/data"]
 USER node
 
 EXPOSE 3000
